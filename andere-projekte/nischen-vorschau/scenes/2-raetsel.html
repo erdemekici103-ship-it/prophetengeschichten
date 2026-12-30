@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+.timer{position:absolute;left:50%;top:470px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:conic-gradient(#ff2e4d 0 70%,#ffffff33 70% 100%);display:grid;place-items:center}
+.timer div{width:122px;height:122px;border-radius:50%;background:#2a1458;color:#fff;font-weight:900;font-size:72px;display:grid;place-items:center}
+</style></head><body>
+<div class="ov">
+ <div class="title" style="top:120px;font-size:84px">Nur <span>1 %</span> finden<br>den falschen Würfel</div>
+ <div class="timer"><div>5</div></div>
+ <div class="tag" style="bottom:330px"><span class="pill">Lösung am Ende 👀</span></div>
+</div>
+<script type="module">
+import {THREE,setup,sun,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0x2a1458,fov:32});
+scene.add(new THREE.HemisphereLight(0xffffff,0x553399,1.6));
+sun(scene,[6,20,12],2.2,20);
+const fl=box(40,0.5,40,0x3b1d7a); fl.position.y=-0.75; scene.add(fl);
+const C=8,R=10,S=1.2;
+for(let i=0;i<C;i++)for(let j=0;j<R;j++){
+  const odd=(i==5&&j==7);
+  const b=box(0.95,0.95,0.95,0xffc21a,{rough:0.45});
+  b.position.set((i-(C-1)/2)*S,0,(j-(R-1)/2)*S);
+  b.rotation.y=odd?0.12:0; // nur leicht gedreht
+  scene.add(b);
+}
+cam.position.set(0,25,8); cam.lookAt(0,0,0.4);
+r.render(scene,cam);done();
+</script></body></html>

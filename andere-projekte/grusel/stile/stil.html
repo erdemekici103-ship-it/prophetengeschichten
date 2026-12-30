@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+canvas,svg{position:absolute;inset:0}
+.top{position:absolute;left:60px;top:150px;display:flex;align-items:center;gap:20px;z-index:5}
+.badge{background:#c40018;color:#fff;font-weight:900;font-size:40px;padding:8px 22px;border-radius:10px;letter-spacing:2px}
+.series{color:#fff;font-weight:800;font-size:38px;text-shadow:0 2px 10px #000}
+.lbl{position:absolute;left:0;right:0;bottom:200px;text-align:center;z-index:5}
+.lbl span{background:#fff;color:#000;font-weight:900;font-size:44px;padding:12px 30px;border-radius:999px}
+.cap{position:absolute;left:60px;right:60px;top:1240px;text-align:center;font-weight:900;font-size:78px;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;z-index:5}
+.msg{position:absolute;left:50%;top:330px;transform:translateX(-50%);width:640px;background:#1c1c1e;border-radius:34px;padding:24px 30px;color:#fff;font-size:34px;z-index:5;box-shadow:0 0 50px #4a7dff55}
+.msg small{color:#8e8e93;font-size:26px;display:block;margin-bottom:10px}.bub{background:#2c2c2e;border-radius:24px;padding:16px 22px;font-weight:600;display:inline-block}
+</style></head><body>
+<div class="top"><div class="badge">TEIL 2</div><div class="series">Das Klopfen von innen</div></div>
+<div class="msg" id="msg"><small>Unbekannte Nummer · 3:19</small><div class="bub">Warum hast du nicht aufgemacht?</div></div>
+<div class="cap" id="cap">Dann kam eine Nachricht.</div>
+<div class="lbl"><span id="lbl"></span></div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const S=new URLSearchParams(location.search).get('s')||'a';
+const c=document.getElementById('c'),x=c.getContext('2d');
+let seed=3;const R=()=>((seed=(seed*16807)%2147483647)/2147483647);
+function rr(X,Y,W,H,r){x.beginPath();x.roundRect(X,Y,W,H,r);x.fill();}
+function circ(X,Y,r){x.beginPath();x.arc(X,Y,r,0,7);x.fill();}
+function poly(p){x.beginPath();x.moveTo(p[0],p[1]);for(let i=2;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.closePath();x.fill();}
+const L={a:'Stil 1: 2D-Schattenspiel',b:'Stil 2: Cartoon (2D flach)',c:'Stil 3: Comic / Graphic Novel',d:'Stil 4: Pixel-Art (Retro-Game)',e:'Stil 5: Papier-Scherenschnitt'};
+document.getElementById('lbl').textContent=L[S];
+
+// ---------- A: silhouette ----------
+if(S==='a'){
+  const g=x.createRadialGradient(540,760,50,540,900,1300);g.addColorStop(0,'#ff6a3a');g.addColorStop(.35,'#b3122a');g.addColorStop(1,'#14020a');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.fillStyle='#ffe6c8';x.shadowColor='#ffb080';x.shadowBlur=80;circ(380,720,170);x.shadowBlur=0;
+  x.fillStyle='#000';x.fillRect(170,500,420,22);x.fillRect(170,500,22,460);x.fillRect(568,500,22,460);x.fillRect(170,940,420,22);x.fillRect(370,500,20,460);x.fillRect(170,720,420,18);
+  x.fillRect(0,1480,1080,440);
+  // bed
+  rr(80,1300,620,200,20);rr(60,1160,40,340,10);
+  // person sitting (side) with curls
+  circ(420,1015,62);for(let i=0;i<9;i++)circ(370+i*13,960+Math.sin(i)*8,26);
+  poly([360,1070,480,1070,520,1310,330,1310]);
+  poly([470,1110,500,1100,560,1170,540,1190]);// arm
+  x.fillStyle='#fff';x.shadowColor='#bfe0ff';x.shadowBlur=60;rr(548,1150,26,44,6);x.shadowBlur=0;
+  // door right
+  x.fillStyle='#000';x.fillRect(780,860,300,640);
+  x.fillStyle='#ff2a2a';x.fillRect(776,880,6,610);
+  x.fillStyle='#ff3030';x.shadowColor='#f00';x.shadowBlur=20;circ(770,1040,6);circ(770,1066,6);x.shadowBlur=0;
+  x.fillStyle='#000';for(let i=0;i<4;i++)rr(740-i*4,1130+i*24,46,14,7);// fingers on door edge
+}
+// ---------- B: flat cartoon ----------
+if(S==='b'){
+  x.fillStyle='#1b1f3b';x.fillRect(0,0,1080,1920);
+  x.fillStyle='#252a4d';x.fillRect(0,1350,1080,570);
+  x.fillStyle='#2f3560';rr(90,500,360,420,16);x.fillStyle='#a8b8ff';circ(220,640,70);x.fillStyle='#2f3560';circ(250,625,62);
+  x.fillStyle='#14172c';x.fillRect(262,500,16,420);x.fillRect(90,700,360,16);
+  // door ajar right with dark gap and long fingers
+  x.fillStyle='#4a3a5e';rr(700,700,330,700,10);x.fillStyle='#07060c';poly([700,700,770,720,770,1390,700,1400]);
+  x.fillStyle='#d8d4c0';for(let i=0;i<4;i++){rr(732,960+i*36,70+i*6,18,9);}
+  x.fillStyle='#fff';circ(735,880,14);circ(760,880,14);x.fillStyle='#ff2040';circ(737,882,6);circ(762,882,6);
+  // bed
+  x.fillStyle='#3d4580';rr(40,1220,640,190,30);x.fillStyle='#5560a8';rr(40,1180,640,80,30);
+  // character (curly hair, grey hoodie, brown skin)
+  x.fillStyle='#6d7280';rr(230,1000,280,260,90);
+  x.fillStyle='#8a5a3c';circ(370,900,120);
+  x.fillStyle='#1d120c';for(let i=0;i<14;i++)circ(260+i*17,810+Math.sin(i*1.7)*18,40);circ(255,880,38);circ(485,880,38);
+  x.fillStyle='#fff';x.beginPath();x.ellipse(330,915,30,38,0,0,7);x.ellipse(410,915,30,38,0,0,7);x.fill();
+  x.fillStyle='#111';circ(342,935,14);circ(422,935,14);
+  x.fillStyle='#4a2a1c';rr(350,975,40,14,7);
+  // phone glow
+  const pg=x.createRadialGradient(400,1110,10,400,1110,260);pg.addColorStop(0,'rgba(150,200,255,.55)');pg.addColorStop(1,'rgba(150,200,255,0)');x.fillStyle=pg;x.fillRect(100,800,600,600);
+  x.fillStyle='#8a5a3c';rr(330,1080,60,40,18);rr(420,1080,60,40,18);
+  x.fillStyle='#0b0b10';rr(365,1050,80,120,12);x.fillStyle='#cfe4ff';rr(373,1060,64,100,8);
+}
+// ---------- C: comic ----------
+if(S==='c'){
+  x.fillStyle='#f4efe2';x.fillRect(0,0,1080,1920);
+  const P=[[40,250,1000,560],[40,830,490,560],[550,830,490,560]];
+  function halftone(X,Y,W,H,col,dens){x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.fillStyle=col;for(let yy=Y;yy<Y+H;yy+=14)for(let xx=X;xx<X+W;xx+=14){const r=dens(xx,yy);if(r>0)circ(xx+(yy/14%2)*7,yy,r);}x.restore();}
+  // panel 1: phone in hand, wide
+  x.fillStyle='#1a1a1a';x.fillRect(40,250,1000,560);
+  halftone(40,250,1000,560,'#3a5a90',(a,b)=>Math.max(0,6-Math.hypot(a-540,b-560)/60));
+  x.fillStyle='#e8d0b0';rr(380,520,320,200,60);x.fillStyle='#111';rr(450,420,180,300,22);x.fillStyle='#bcd6ff';rr(462,434,156,272,14);
+  x.fillStyle='#111';x.font='bold 22px Inter';x.fillText('Unbekannt',480,470);x.fillStyle='#fff';rr(475,500,130,60,12);
+  // panel 2: scared eyes close-up
+  x.fillStyle='#e8c6a0';x.fillRect(40,830,490,560);
+  halftone(40,830,490,560,'#b07850',(a,b)=>Math.max(0,(b-830)/90-1));
+  x.fillStyle='#fff';x.beginPath();x.ellipse(180,1080,70,50,0,0,7);x.ellipse(390,1080,70,50,0,0,7);x.fill();
+  x.lineWidth=8;x.strokeStyle='#111';x.beginPath();x.ellipse(180,1080,70,50,0,0,7);x.stroke();x.beginPath();x.ellipse(390,1080,70,50,0,0,7);x.stroke();
+  x.fillStyle='#111';circ(180,1080,14);circ(390,1080,14);
+  x.lineWidth=10;x.beginPath();x.moveTo(110,990);x.lineTo(230,1010);x.moveTo(460,990);x.lineTo(340,1010);x.stroke();
+  x.fillStyle='#1d120c';x.fillRect(40,830,490,90);for(let i=0;i<10;i++)circ(70+i*50,920,40);
+  x.save();x.beginPath();x.rect(40,830,490,560);x.clip();x.lineWidth=4;for(let i=0;i<14;i++){x.beginPath();x.moveTo(285,1250);x.lineTo(285+Math.cos(i/2.2)*400,1250+Math.sin(i/2.2)*400);x.stroke();}x.restore();
+  // panel 3: door gap with eye
+  x.fillStyle='#111';x.fillRect(550,830,490,560);x.fillStyle='#5a3a2a';x.fillRect(560,840,330,540);
+  x.fillStyle='#000';x.fillRect(890,840,140,540);
+  x.fillStyle='#fff';x.beginPath();x.ellipse(960,1040,34,20,0,0,7);x.fill();x.fillStyle='#d01020';circ(960,1040,12);x.fillStyle='#000';circ(960,1040,5);
+  x.fillStyle='#e8e0d0';for(let i=0;i<4;i++)rr(860,1150+i*34,70,18,9);
+  // borders + caption boxes + SFX
+  x.lineWidth=12;x.strokeStyle='#111';for(const p of P)x.strokeRect(...p);
+  x.fillStyle='#ffe14d';x.fillRect(60,270,420,70);x.strokeStyle='#111';x.lineWidth=5;x.strokeRect(60,270,420,70);
+  x.fillStyle='#111';x.font='bold 36px Inter';x.fillText('3:19 Uhr …',80,318);
+  x.save();x.translate(640,1300);x.rotate(-0.15);x.font='900 110px Inter';x.lineWidth=14;x.strokeStyle='#111';x.strokeText('KLOPF',0,0);x.fillStyle='#ff2a2a';x.fillText('KLOPF',0,0);x.restore();
+  document.getElementById('msg').style.display='none';document.querySelector('.series').style.cssText+='background:#111;padding:6px 16px;border-radius:8px';document.querySelector('.top').style.top='170px';
+  document.getElementById('cap').style.top='1440px';
+}
+// ---------- D: pixel art ----------
+if(S==='d'){
+  const o=document.createElement('canvas');o.width=108;o.height=192;const p=o.getContext('2d');
+  const F=(col,X,Y,W,H)=>{p.fillStyle=col;p.fillRect(X,Y,W,H);};
+  F('#0b0d1a',0,0,108,192);F('#141833',0,0,108,135);F('#1a1424',0,135,108,57);
+  for(let i=0;i<108;i+=6)F('#201a2c',i,135,3,57);
+  F('#2c3463',10,50,34,40);F('#8ea0ff',22,60,8,8);F('#0b0d1a',26,50,2,40);F('#0b0d1a',10,69,34,2);
+  F('#3a2c48',74,68,30,70);F('#000',74,68,6,70);F('#ff2030',75,86,1,1);F('#ff2030',77,86,1,1);
+  F('#d8d0c0',79,100,5,2);F('#d8d0c0',79,103,6,2);F('#d8d0c0',79,106,5,2);
+  F('#2e3770',4,122,60,18);F('#4652a0',4,118,60,6);
+  // character
+  F('#6d7280',24,100,26,24);F('#8a5a3c',28,82,18,18);
+  F('#1d120c',26,78,22,6);F('#1d120c',25,82,4,8);F('#1d120c',45,82,4,8);F('#1d120c',28,76,4,3);F('#1d120c',34,75,5,3);F('#1d120c',41,76,4,3);
+  F('#fff',31,88,4,3);F('#fff',39,88,4,3);F('#000',33,89,2,2);F('#000',41,89,2,2);
+  F('#8a5a3c',30,110,4,4);F('#8a5a3c',40,110,4,4);F('#111',33,106,8,10);F('#bfe0ff',34,107,6,8);
+  F('rgba(150,200,255,.18)',22,96,30,26);
+  x.imageSmoothingEnabled=false;x.drawImage(o,0,0,1080,1920);
+  x.fillStyle='rgba(0,0,0,.25)';for(let yy=0;yy<1920;yy+=6)x.fillRect(0,yy,1080,2);
+  document.querySelector('.cap').style.fontFamily='"DejaVu Sans Mono",monospace';
+}
+// ---------- E: paper cutout ----------
+if(S==='e'){
+  x.fillStyle='#1f2a44';x.fillRect(0,0,1080,1920);
+  const layer=(col,fn,blur=24)=>{x.save();x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=blur;x.shadowOffsetY=10;x.fillStyle=col;fn();x.restore();};
+    layer('#2b3a5e',()=>{x.beginPath();x.moveTo(0,900);for(let i=0;i<=1080;i+=60)x.lineTo(i,860-Math.sin(i/90)*50);x.lineTo(1080,1920);x.lineTo(0,1920);x.fill();});
+  layer('#c89b5a',()=>{rr(80,560,380,460,8);});layer('#1f2a44',()=>{rr(100,580,340,420,6);});
+  layer('#e9dcc0',()=>circ(270,720,60),10);layer('#1f2a44',()=>circ(295,705,55),0);
+  layer('#3a2e4a',()=>rr(690,820,320,640,8));layer('#0c0a12',()=>poly([690,820,750,840,750,1450,690,1460]),6);
+  layer('#d94030',()=>{circ(722,980,8);circ(722,1008,8);},12);
+  layer('#7a4a3a',()=>rr(30,1300,680,220,30));layer('#c8b090',()=>rr(30,1260,680,80,30));
+  layer('#8b8f9a',()=>rr(250,1060,260,250,80));
+  layer('#9a6a48',()=>circ(380,960,110));
+  layer('#2a1a12',()=>{for(let i=0;i<12;i++)circ(285+i*17,875+Math.sin(i*1.9)*16,36);circ(280,950,32);circ(480,950,32);});
+  layer('#f4ead8',()=>{x.beginPath();x.ellipse(345,975,22,28,0,0,7);x.ellipse(415,975,22,28,0,0,7);x.fill();},4);
+  layer('#1a1a1a',()=>{circ(352,990,10);circ(422,990,10);},0);
+  layer('#e6f0ff',()=>rr(360,1140,70,110,10),40);
+  // paper grain
+  const im=x.getImageData(0,0,1080,1920);for(let i=0;i<im.data.length;i+=4){const n=(R()-.5)*22;im.data[i]+=n;im.data[i+1]+=n;im.data[i+2]+=n;}x.putImageData(im,0,0);
+}
+window.__ready=true;
+</script></body></html>

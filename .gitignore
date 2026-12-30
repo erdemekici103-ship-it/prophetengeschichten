@@ -1,0 +1,20 @@
+# Geheimnisse
+.env*
+*.pem
+*.key
+# Installierte Pakete
+node_modules
+.venv/
+__pycache__/
+# Gerenderte Dateien (lassen sich neu erzeugen, siehe README)
+*.mp4
+*.wav
+*.zip
+*_kontaktbogen.jpg
+kontaktbogen.jpg
+*.log
+parts.txt
+r/
+r2/
+backup_*/
+/versand/

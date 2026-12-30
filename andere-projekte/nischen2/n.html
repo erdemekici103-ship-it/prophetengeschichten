@@ -1,0 +1,110 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+canvas{position:absolute;inset:0}
+.o{position:absolute;inset:0}
+.t{position:absolute;left:50px;right:50px;text-align:center;color:#fff;font-weight:900;line-height:1.05;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.pill{display:inline-block;background:#fff;color:#000;font-weight:800;font-size:42px;padding:14px 32px;border-radius:999px}
+.c{position:absolute;left:0;right:0;text-align:center}
+.e{font-family:"Noto Color Emoji";}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><div class="o" id="o"></div>
+<script>
+const S=new URLSearchParams(location.search).get('s');
+const c=document.getElementById('c'),x=c.getContext('2d'),O=document.getElementById('o');
+const H=h=>O.insertAdjacentHTML('beforeend',h);
+function rr(X,Y,W,h,r,f){x.beginPath();x.roundRect(X,Y,W,h,r);x.fillStyle=f;x.fill();}
+function circ(X,Y,r,f){x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=f;x.fill();}
+function emoji(e,X,Y,s){x.font=s+'px "Noto Color Emoji"';x.textAlign='center';x.textBaseline='middle';x.fillText(e,X,Y);}
+
+if(S==='4'){ // Würdest du lieber
+  x.fillStyle='#e8343f';x.fillRect(0,0,1080,960);x.fillStyle='#2f6ef0';x.fillRect(0,960,1080,960);
+  emoji('🦅',540,560,260);emoji('👻',540,1420,260);
+  circ(540,960,95,'#fff');x.fillStyle='#000';x.font='900 56px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText('ODER',540,962);
+  H(`<div class="t" style="top:110px;font-size:76px">Würdest du lieber …</div>
+  <div class="t" style="top:740px;font-size:84px">fliegen können</div>
+  <div class="t" style="top:1080px;font-size:84px">unsichtbar sein?</div>
+  <div style="position:absolute;right:50px;top:880px;width:130px;height:130px;border-radius:50%;background:conic-gradient(#ffd400 0 60%,#ffffff44 60%);display:grid;place-items:center"><div style="width:104px;height:104px;border-radius:50%;background:#111;color:#fff;font:900 60px Inter;display:grid;place-items:center">3</div></div>
+  <div class="c" style="bottom:300px"><span class="pill">🔴 oder 🔵 – schreib es in die Kommentare</span></div>
+  <div class="c" style="top:220px"><span class="pill" style="background:#ffd400;font-size:34px;padding:8px 22px">Frage 4 / 10 · es wird immer schwerer</span></div>`);
+}
+if(S==='5'){ // Flaggen-Quiz
+  const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#5b2bd6');g.addColorStop(1,'#1d0b5c');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  x.save();x.shadowColor='#0008';x.shadowBlur=40;rr(190,520,700,467,24,'#fff');x.restore();
+  x.save();x.beginPath();x.roundRect(190,520,700,467,24);x.clip();
+  x.fillStyle='#169b62';x.fillRect(190,520,234,467);x.fillStyle='#fff';x.fillRect(424,520,233,467);x.fillStyle='#ff883e';x.fillRect(657,520,233,467);x.restore();
+  H(`<div class="t" style="top:130px;font-size:86px">Welches Land<br>ist das? 🤔</div>
+  <div class="c" style="top:390px"><span class="pill" style="background:#ffd400">Frage 3 / 10</span></div>
+  <div style="position:absolute;left:130px;right:130px;top:1060px;display:flex;flex-direction:column;gap:26px">
+   ${['A  Italien','B  Irland','C  Elfenbeinküste'].map(a=>`<div style="background:#fff;border-radius:28px;padding:26px 40px;font:800 54px Inter;color:#1d0b5c;box-shadow:0 10px 0 #0005">${a}</div>`).join('')}</div>
+  <div class="c" style="bottom:260px;color:#fff;font:800 40px Inter">⏱ 5 Sekunden · Punkte in die Kommentare</div>`);
+}
+if(S==='6'){ // Fakten
+  x.fillStyle='#0f1a2e';x.fillRect(0,0,1080,1920);
+  // cartoon tired person
+  circ(540,900,210,'#f0c9a0');
+  x.fillStyle='#3a2618';x.beginPath();x.arc(540,860,215,Math.PI*1.05,Math.PI*1.95);x.fill();
+  for(const s of[-1,1]){x.fillStyle='#fff';x.beginPath();x.ellipse(540+s*80,920,48,26,0,0,7);x.fill();circ(540+s*80,925,16,'#222');
+    x.fillStyle='#8a5a7a';x.beginPath();x.ellipse(540+s*80,975,50,16,0,0,Math.PI);x.fill();
+    x.fillStyle='#f0c9a0';x.fillRect(540+s*80-55,880,110,24);}
+  x.strokeStyle='#7a4a3a';x.lineWidth=10;x.beginPath();x.moveTo(500,1040);x.quadraticCurveTo(540,1020,580,1040);x.stroke();
+  x.fillStyle='#ffd400';x.font='900 90px Inter';x.textAlign='center';x.fillText('Z z z ?',830,640);
+  H(`<div class="t" style="top:120px;font-size:80px">Was passiert, wenn du<br><span style="color:#ffd400">3 Tage</span> nicht schläfst?</div>
+  <div style="position:absolute;left:90px;right:90px;top:1200px;display:flex;gap:20px">
+   ${['TAG 1','TAG 2','TAG 3'].map((d,i)=>`<div style="flex:1;text-align:center;border-radius:24px;padding:22px 0;font:900 46px Inter;background:${i==0?'#ffd400':'#ffffff22'};color:${i==0?'#000':'#fff'}">${d}</div>`).join('')}</div>
+  <div class="c" style="top:1360px;color:#fff;font:700 46px Inter;padding:0 90px">Nur geprüfte Fakten – mit Quelle in der Beschreibung</div>`);
+}
+if(S==='7'){ // Größenvergleich
+  x.fillStyle='#03040c';x.fillRect(0,0,1080,1920);
+  let s=7;const R=()=>((s=(s*16807)%2147483647)/2147483647);for(let i=0;i<400;i++)circ(R()*1080,R()*1920,R()*2,'#ffffffaa');
+  const sr=1600; // sun radius px, earth = sr/109
+  const g=x.createRadialGradient(-900,960,200,-900,960,sr);g.addColorStop(0,'#fff6c0');g.addColorStop(.7,'#ffb020');g.addColorStop(1,'#ff6a00');
+  x.save();x.shadowColor='#ff8a00';x.shadowBlur=120;x.beginPath();x.arc(-900,960,sr,0,7);x.fillStyle=g;x.fill();x.restore();
+  const er=sr/109;circ(860,960,er,'#3a7bff');circ(860+er*0.3,960-er*0.2,er*0.5,'#3cbf5a');
+  x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(860,1010);x.lineTo(860,1150);x.stroke();
+  H(`<div class="t" style="top:130px;font-size:84px">So klein ist die<br><span style="color:#5aa0ff">Erde</span> wirklich 🌍</div>
+  <div class="c" style="top:1165px"><span class="pill">Das ist die Erde</span></div>
+  <div class="c" style="bottom:330px;color:#fff;font:800 50px Inter;padding:0 80px">Die Sonne ist rund <span style="color:#ffb020">109-mal</span> so breit wie die Erde</div>`);
+}
+if(S==='8'){ // Whiteboard
+  x.fillStyle='#fbfbf7';x.fillRect(0,0,1080,1920);
+  x.strokeStyle='#222';x.lineWidth=8;x.lineJoin='round';
+  x.strokeRect(330,560,420,760);x.beginPath();x.moveTo(330,860);x.lineTo(750,860);x.stroke();
+  x.fillStyle='#222';x.font='700 44px "DejaVu Sans"';x.textAlign='center';
+  emoji('❄️',540,700,120);emoji('🥶',540,1080,0);
+  // pipes
+  x.strokeStyle='#2f6ef0';x.lineWidth=12;x.beginPath();x.moveTo(380,620);x.lineTo(380,1250);x.lineTo(700,1250);x.lineTo(700,960);x.stroke();
+  x.strokeStyle='#e8343f';x.beginPath();x.moveTo(750,1250);x.lineTo(900,1250);x.lineTo(900,620);x.stroke();
+  rr(620,1180,110,110,14,'#777');x.fillStyle='#fff';x.font='700 26px Inter';x.fillText('Pumpe',675,1240);
+  x.fillStyle='#2f6ef0';x.font='800 40px Inter';x.textAlign='left';x.fillText('nimmt Wärme',90,980);x.fillText('innen auf',90,1030);
+  x.fillStyle='#e8343f';x.fillText('gibt Wärme',700,470);x.fillText('hinten ab',700,520);
+  for(let i=0;i<3;i++){x.strokeStyle='#e8343f';x.lineWidth=6;x.beginPath();x.moveTo(930+i*30,700);x.quadraticCurveTo(950+i*30,660,930+i*30,620);x.stroke();}
+  // hand marker
+  emoji('✍️',880,1420,150);
+  H(`<div class="t" style="top:130px;font-size:80px;color:#222;-webkit-text-stroke:0">Wie funktioniert<br>ein <span style="color:#2f6ef0">Kühlschrank</span>?</div>
+  <div class="c" style="bottom:320px;color:#222;font:700 46px Inter;padding:0 80px">Er macht keine Kälte – er <b>schafft Wärme raus</b>.</div>`);
+}
+if(S==='9'){ // Spartipps
+  x.fillStyle='#0e3b2e';x.fillRect(0,0,1080,1920);
+  const parts=[[.5,'#ffd400','50 %','Fixkosten'],[.3,'#4cd68a','30 %','Wünsche'],[.2,'#4aa8ff','20 %','Sparen']];
+  let a=-Math.PI/2;const cx=540,cy=900,R1=330,R2=190;
+  for(const [p,col] of parts){x.beginPath();x.arc(cx,cy,R1,a,a+p*Math.PI*2);x.arc(cx,cy,R2,a+p*Math.PI*2,a,true);x.closePath();x.fillStyle=col;x.fill();x.strokeStyle='#0e3b2e';x.lineWidth=10;x.stroke();a+=p*Math.PI*2;}
+  emoji('💶',540,900,150);
+  H(`<div class="t" style="top:120px;font-size:84px">Die <span style="color:#ffd400">50/30/20</span>-Regel<br>in 30 Sekunden</div>
+  <div style="position:absolute;left:110px;right:110px;top:1290px;display:flex;flex-direction:column;gap:18px">
+  ${parts.map(p=>`<div style="display:flex;align-items:center;gap:24px;color:#fff;font:800 52px Inter"><span style="width:50px;height:50px;border-radius:12px;background:${p[1]}"></span><b style="width:150px">${p[2]}</b>${p[3]}</div>`).join('')}</div>
+  <div class="c" style="bottom:250px;color:#ffffffaa;font:600 34px Inter">Faustregel, keine Anlageberatung</div>`);
+}
+if(S==='10'){ // Satisfying
+  const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#ffe3ec');g.addColorStop(1,'#d9e4ff');x.fillStyle=g;x.fillRect(0,0,1080,1920);
+  rr(160,1380,760,60,10,'#555');rr(200,1440,680,300,10,'#444');
+  x.fillStyle='#777';x.fillRect(500,470,80,350);rr(240,800,600,90,12,'#5a5a5a');
+  // squished rainbow block
+  const cols=['#ff4d4d','#ff9f40','#ffd400','#4cd68a','#4aa8ff','#a46bff'];
+  cols.forEach((col,i)=>{rr(170-i*6,890+i*82,740+i*12,84,18,col);});
+  // splats
+  const sp=[[120,1200,'#ff4d4d'],[960,1150,'#4aa8ff'],[90,1000,'#ffd400'],[990,980,'#a46bff'],[150,1330,'#4cd68a'],[940,1320,'#ff9f40']];
+  for(const [X,Y,col] of sp){circ(X,Y,34,col);circ(X+40,Y+20,18,col);circ(X-30,Y+30,14,col);}
+  H(`<div class="t" style="top:110px;font-size:70px">Hydraulikpresse<br>vs. <span style="color:#ff4d9a">Regenbogen-Würfel</span></div>
+  <div class="c" style="bottom:110px"><span class="pill">🔊 Ton an</span></div>`);
+}
+window.__ready=true;
+</script></body></html>

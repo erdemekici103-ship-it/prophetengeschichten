@@ -1,0 +1,41 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script>
+<style>
+.badge{position:absolute;left:60px;top:150px;background:#c40018;color:#fff;font-weight:900;font-size:44px;padding:10px 24px;border-radius:10px;letter-spacing:2px}
+.hook{position:absolute;left:60px;right:60px;top:240px;color:#fff;font-weight:800;font-size:64px;line-height:1.1;text-shadow:0 4px 20px #000}
+.sub{position:absolute;left:70px;right:70px;bottom:360px;text-align:center;color:#fff;font-weight:700;font-size:50px;line-height:1.25;text-shadow:0 3px 12px #000}
+.sub b{color:#ff3347}
+</style></head><body>
+<div class="ov">
+ <div class="badge">TEIL 1</div>
+ <div class="hook">Ich hätte diese Tür<br>nie öffnen sollen …</div>
+ <div class="sub">Um 3:17 Uhr klopfte es.<br><b>Von innen.</b></div>
+</div>
+<script type="module">
+import {THREE,setup,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0x020204,fov:50});
+scene.fog=new THREE.FogExp2(0x05050a,0.055);
+scene.add(new THREE.AmbientLight(0x2a3050,0.25));
+const L=18,W=4,H=4.4;
+const fl=box(W,0.2,L,0x2b2a2e); fl.position.set(0,-0.1,-L/2); scene.add(fl);
+const ce=box(W,0.2,L,0x1a1a1f); ce.position.set(0,H,-L/2); scene.add(ce);
+for(const s of[-1,1]){const w=box(0.2,H,L,0x34323a);w.position.set(s*W/2,H/2,-L/2);scene.add(w);
+ for(let k=0;k<3;k++){const d=box(0.1,3,1.4,0x231b16);d.position.set(s*(W/2-0.12),1.5,-4-k*5.5);scene.add(d);}}
+// end wall + ajar door
+const ew=box(W,H,0.2,0x34323a); ew.position.set(0,H/2,-L); scene.add(ew);
+const gap=box(1.6,3,0.05,0xffb35c,{emissive:0xffc080,ei:6}); gap.position.set(0,1.5,-L+0.12); scene.add(gap);
+const door=box(1.5,3,0.1,0x241a14); door.position.set(-0.45,1.5,-L+0.8); door.rotation.y=-1.0; scene.add(door);
+const warm=new THREE.PointLight(0xff9a40,28,12,1.6); warm.position.set(0.1,1.6,-L+0.15); scene.add(warm);
+// silhouette
+const sil=new THREE.Group(); const black=0x000000;
+const body=box(0.7,1.2,0.35,black);body.position.y=1.5;sil.add(body);
+const head=box(0.48,0.5,0.45,black);head.position.y=2.4;sil.add(head);
+for(const s of[-1,1]){const lg=box(0.28,0.95,0.3,black);lg.position.set(s*0.2,0.47,0);sil.add(lg);const ar=box(0.2,1.25,0.25,black);ar.position.set(s*0.48,1.4,0);sil.add(ar);}
+sil.position.set(0.1,0,-L+0.35); scene.add(sil);
+// eyes
+for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,8),new THREE.MeshBasicMaterial({color:0xffffff}));e.position.set(0.1+s*0.1,2.45,-L+0.6);e.material.color.set(0xff2030);scene.add(e);}
+// flickering ceiling lamp
+const lamp=box(1.2,0.08,0.4,0xdde6ff,{emissive:0xbfd0ff,ei:1.2}); lamp.position.set(0,H-0.15,-9); scene.add(lamp);
+const cl=new THREE.PointLight(0x9fb4ff,6,8,1.8); cl.position.set(0,H-0.6,-9); scene.add(cl);
+cam.position.set(0.4,1.7,1.5); cam.lookAt(0,1.6,-L);
+r.render(scene,cam);done();
+</script></body></html>

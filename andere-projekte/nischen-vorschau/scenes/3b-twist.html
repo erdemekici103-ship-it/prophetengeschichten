@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script> <style>.badge{position:absolute;left:60px;top:150px;background:#c40018;color:#fff;font-weight:900;font-size:44px;padding:10px 24px;border-radius:10px;letter-spacing:2px}.hook{position:absolute;left:60px;right:60px;top:240px;color:#fff;font-weight:800;font-size:64px;line-height:1.1;text-shadow:0 4px 20px #000}.sub{position:absolute;left:70px;right:70px;bottom:360px;text-align:center;color:#fff;font-weight:700;font-size:50px;line-height:1.25;text-shadow:0 3px 12px #000}.sub b{color:#ff3347}</style><style>.msg{position:absolute;left:50%;top:1060px;transform:translateX(-50%);width:640px;background:#1c1c1e;border-radius:34px;padding:26px 30px;color:#fff;font-size:34px;box-shadow:0 0 60px #4a7dff66}
+.msg small{color:#8e8e93;font-size:26px;display:block;margin-bottom:12px}.bub{background:#2c2c2e;border-radius:26px;padding:18px 24px;font-weight:600;display:inline-block;margin-top:8px}</style></head><body><div class="ov">
+<div class="badge">TEIL 2</div><div class="hook">Dann bekam ich<br>eine Nachricht …</div>
+<div class="msg"><small>Unbekannte Nummer · 3:19</small><div class="bub">Warum hast du nicht aufgemacht?</div><br><div class="bub" style="color:#ff4d5e">Ich bin doch schon drin.</div></div>
+</div>
+<script type="module">
+import {THREE,setup,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0x020206,fov:50});
+scene.fog=new THREE.FogExp2(0x04040a,0.02);
+scene.add(new THREE.AmbientLight(0x31407a,0.9));
+const fl=box(10,0.2,10,0x2a2622);fl.position.y=-0.1;scene.add(fl);
+const bw=box(10,5,0.2,0x2c2e3a);bw.position.set(0,2.5,-4);scene.add(bw);
+const lw=box(0.2,5,10,0x262833);lw.position.set(-3.5,2.5,0);scene.add(lw);
+// window with moonlight + figure outside
+const win=box(1.8,2.2,0.05,0x8fb0ff,{emissive:0x5a7ad0,ei:1.4});win.position.set(1.2,2.6,-3.88);scene.add(win);
+const fr1=box(0.1,2.3,0.1,0x111111);fr1.position.set(1.2,2.6,-3.83);scene.add(fr1);const fr2=box(1.9,0.1,0.1,0x111111);fr2.position.set(1.2,2.6,-3.83);scene.add(fr2);
+const hd=box(0.45,0.5,0.05,0x000000);hd.position.set(1.55,2.95,-3.85);scene.add(hd);const sh=box(0.9,0.8,0.05,0x000000);sh.position.set(1.55,2.3,-3.85);scene.add(sh);
+const moon=new THREE.SpotLight(0x8fb0ff,90,14,0.6,0.6,1.2);moon.position.set(1.2,2.8,-3.5);moon.target.position.set(0,0,0);scene.add(moon,moon.target);
+// bed
+const bed=box(2.4,0.6,3.6,0x3a3f5c);bed.position.set(-1.8,0.3,-1.6);scene.add(bed);
+const blank=box(2.45,0.25,2.4,0x5a6b9a);blank.position.set(-1.8,0.72,-1);scene.add(blank);
+const pil=box(1.6,0.3,0.7,0xcfd4e6);pil.position.set(-1.8,0.75,-3.1);scene.add(pil);
+const phone=box(0.35,0.04,0.65,0x111111);phone.position.set(-1.2,0.86,-0.4);phone.rotation.y=0.3;scene.add(phone);
+const scr=box(0.3,0.01,0.58,0xbfd0ff,{emissive:0x9fb8ff,ei:2});scr.position.set(-1.2,0.89,-0.4);scr.rotation.y=0.3;scene.add(scr);
+const pl=new THREE.PointLight(0x9fb8ff,12,5,1.5);pl.position.set(-1.2,1.2,-0.4);scene.add(pl);
+cam.position.set(2.2,2.8,4.5); cam.lookAt(-0.6,1.1,-2.5);
+r.render(scene,cam);done();
+</script></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script></head><body><div class="ov">
+<div class="title" style="top:130px">Finde den <span>Fehler!</span></div>
+<div class="tag" style="top:330px"><span class="pill" style="background:#ff2e4d;color:#fff">⏱ 7 Sekunden</span></div>
+<div class="tag" style="bottom:330px"><span class="pill">Kommentiere die Zahl der Reihe 👇</span></div></div>
+<script type="module">
+import {THREE,setup,sun,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0x163a5f,fov:36});
+scene.add(new THREE.HemisphereLight(0xffffff,0x224466,1.5)); sun(scene,[5,15,14],2.3,15);
+const fl=box(40,0.5,40,0x1f4f7f); fl.position.y=-0.25; scene.add(fl);
+for(let i=0;i<5;i++)for(let j=0;j<6;j++){
+  const f=new THREE.Group(); const odd=(i==1&&j==3);
+  const sk=0xffcc99;
+  const b=box(0.7,0.8,0.4,0xff5a36);b.position.y=0.9;f.add(b);
+  const h=box(0.55,0.55,0.5,sk);h.position.y=1.6;f.add(h);
+  const hair=box(0.6,0.15,0.55,0x3a2410);hair.position.y=1.93;f.add(hair);
+  for(const s of[-1,1]){const l=box(0.28,0.5,0.3,0x2c6bd1);l.position.set(s*0.18,0.25,0);f.add(l);
+    if(!(odd&&s>0)){const a=box(0.18,0.7,0.22,0xff5a36);a.position.set(s*0.46,0.95,0);f.add(a);}
+    const e=box(0.08,0.1,0.02,0x111111);e.position.set(s*0.12,1.65,0.26);f.add(e);}
+  f.position.set((i-2)*1.6,0,(j-2.5)*1.55); scene.add(f);
+}
+cam.position.set(0,16,13); cam.lookAt(0,0.6,0.4);
+r.render(scene,cam);done();
+</script></body></html>

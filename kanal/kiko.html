@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;font-family:Inter,sans-serif;overflow:hidden}
+.pfp{width:1080px;height:1080px;background:radial-gradient(circle at 50% 40%,#ffe066,#ffb703);display:grid;place-items:center}
+.sheet{width:1920px;height:1080px;background:#fff8e1;position:relative}
+.sheet h1{position:absolute;left:0;right:0;top:40px;text-align:center;font:900 96px Inter;margin:0;color:#1b1b3a}
+.sheet h1 span{color:#ef233c}.sheet h1 b{color:#2b6ef2}
+.sheet .sub{position:absolute;left:0;right:0;top:160px;text-align:center;font:700 40px Inter;color:#555}
+.poses{position:absolute;left:0;right:0;top:250px;display:flex;justify-content:space-around}
+.pose{text-align:center;font:800 40px Inter;color:#1b1b3a}
+</style></head><body>
+<div id="root"></div>
+<script>
+// Kiko: rund, links rot / rechts blau (entweder-oder), gelbe Fragezeichen-Antenne
+function kiko(size,mood='happy',look=0){
+  const eyes={happy:[22,26],think:[22,22],wow:[26,30],wink:[22,26]}[mood];
+  const pupil=(cx)=>`<circle cx="${cx+look*8}" cy="${mood==='think'?92:100}" r="${mood==='wow'?13:15}" fill="#14142b"/><circle cx="${cx+look*8+6}" cy="${mood==='think'?86:94}" r="5" fill="#fff"/>`;
+  const mouth={happy:'<path d="M118 150 Q150 182 182 150" stroke="#14142b" stroke-width="9" fill="#7a1022" stroke-linecap="round"/><path d="M135 165 Q150 176 165 165" fill="#ff7a90"/>',
+    think:'<path d="M128 160 Q150 152 175 162" stroke="#14142b" stroke-width="9" fill="none" stroke-linecap="round"/>',
+    wow:'<ellipse cx="150" cy="162" rx="17" ry="21" fill="#7a1022" stroke="#14142b" stroke-width="8"/>',
+    wink:'<path d="M118 150 Q150 182 182 150" stroke="#14142b" stroke-width="9" fill="#7a1022" stroke-linecap="round"/>'}[mood];
+  const rightEye= mood==='wink'?'<path d="M170 100 Q188 88 206 100" stroke="#14142b" stroke-width="9" fill="none" stroke-linecap="round"/>':`<ellipse cx="188" cy="100" rx="${eyes[0]}" ry="${eyes[1]}" fill="#fff" stroke="#14142b" stroke-width="7"/>${pupil(188)}`;
+  const brows= mood==='think'?'<path d="M90 62 L130 70" stroke="#14142b" stroke-width="8" stroke-linecap="round"/><path d="M170 58 L208 50" stroke="#14142b" stroke-width="8" stroke-linecap="round"/>':'';
+  const arm= mood==='think'?'<path d="M250 190 Q275 150 220 150" stroke="#14142b" stroke-width="9" fill="#2b6ef2"/><circle cx="212" cy="158" r="17" fill="#2b6ef2" stroke="#14142b" stroke-width="7"/>'
+          : mood==='wow'?'<circle cx="30" cy="120" r="18" fill="#ef233c" stroke="#14142b" stroke-width="7"/><circle cx="270" cy="120" r="18" fill="#2b6ef2" stroke="#14142b" stroke-width="7"/>'
+          :'<circle cx="42" cy="205" r="18" fill="#ef233c" stroke="#14142b" stroke-width="7"/><circle cx="258" cy="205" r="18" fill="#2b6ef2" stroke="#14142b" stroke-width="7"/>';
+  return `<svg width="${size}" height="${size*1.15}" viewBox="0 -70 300 370" xmlns="http://www.w3.org/2000/svg">
+  <defs><clipPath id="b${size}${mood}"><circle cx="150" cy="140" r="110"/></clipPath></defs>
+  <ellipse cx="150" cy="292" rx="85" ry="12" fill="#0002"/>
+  <!-- antenna ? -->
+  <path d="M150 32 L150 12 Q150 -2 163 -10 Q178 -20 172 -34 Q165 -46 150 -44 Q136 -42 133 -30" stroke="#14142b" stroke-width="19" fill="none" stroke-linecap="round"/>
+  <path d="M150 32 L150 12 Q150 -2 163 -10 Q178 -20 172 -34 Q165 -46 150 -44 Q136 -42 133 -30" stroke="#ffd60a" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- feet -->
+  <ellipse cx="112" cy="262" rx="30" ry="16" fill="#ef233c" stroke="#14142b" stroke-width="7"/><ellipse cx="188" cy="262" rx="30" ry="16" fill="#2b6ef2" stroke="#14142b" stroke-width="7"/>
+  <g clip-path="url(#b${size}${mood})"><rect x="0" y="0" width="150" height="300" fill="#ef233c"/><rect x="150" y="0" width="150" height="300" fill="#2b6ef2"/>
+   <ellipse cx="110" cy="80" rx="45" ry="26" fill="#ffffff33"/><rect x="146" y="0" width="8" height="300" fill="#ffffff55"/></g>
+  <circle cx="150" cy="140" r="110" fill="none" stroke="#14142b" stroke-width="9"/>
+  ${arm}${brows}
+  <ellipse cx="112" cy="100" rx="${eyes[0]}" ry="${eyes[1]}" fill="#fff" stroke="#14142b" stroke-width="7"/>${pupil(112)}
+  ${rightEye}
+  <ellipse cx="85" cy="140" rx="14" ry="8" fill="#ff8fa3aa"/><ellipse cx="215" cy="140" rx="14" ry="8" fill="#9ec5ffaa"/>
+  ${mouth}
+  </svg>`;
+}
+const v=new URLSearchParams(location.search).get('v');
+const root=document.getElementById('root');
+if(v==='pfp'){root.innerHTML=`<div class="pfp">${kiko(700,"happy")}</div>`;}
+if(v==='sheet'){root.innerHTML=`<div class="sheet"><h1><span>Kiko</span> <b>fragt</b></h1><div class="sub">Würdest du lieber · Quiz · Wähle eine Tür</div>
+<div class="poses">${[['happy','Fröhlich'],['think','Nachdenklich'],['wow','Überrascht'],['wink','Zwinkert']].map(([m,l],i)=>`<div class="pose">${kiko(380,m,m==='think'?-1:0)}<div>${l}</div></div>`).join('')}</div><div style="position:absolute;left:0;right:0;bottom:90px;text-align:center;font:800 44px Inter;color:#1b1b3a">@kikofragt · „Würdest du lieber …? Kiko fragt – du entscheidest!“</div></div>`;}
+window.__ready=true;
+</script></body></html>

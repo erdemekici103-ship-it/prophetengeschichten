@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script> <style>.badge{position:absolute;left:60px;top:150px;background:#c40018;color:#fff;font-weight:900;font-size:44px;padding:10px 24px;border-radius:10px;letter-spacing:2px}.hook{position:absolute;left:60px;right:60px;top:240px;color:#fff;font-weight:800;font-size:64px;line-height:1.1;text-shadow:0 4px 20px #000}.sub{position:absolute;left:70px;right:70px;bottom:360px;text-align:center;color:#fff;font-weight:700;font-size:50px;line-height:1.25;text-shadow:0 3px 12px #000}.sub b{color:#ff3347}</style><style>.end{position:absolute;left:0;right:0;bottom:300px;text-align:center}.end .pill{background:#c40018;color:#fff;font-size:44px}</style></head><body><div class="ov">
+<div class="badge">TEIL 2 · ENDE</div><div class="hook">Unter der Tür sah ich<br><span style="color:#ff3347">zwei Schatten.</span></div>
+<div class="sub" style="bottom:480px">Aber ich wohne allein.</div>
+<div class="end"><span class="pill">Teil 3 folgt – folge mir!</span></div>
+</div>
+<script type="module">
+import {THREE,setup,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0x010103,fov:45});
+scene.add(new THREE.AmbientLight(0x1a2040,0.6));
+const fl=box(8,0.2,8,0x2a2622);fl.position.y=-0.1;scene.add(fl);
+const wall=box(8,5,0.3,0x23242c);wall.position.set(0,2.5,-2);scene.add(wall);
+const door=box(1.6,3.2,0.12,0x3a2a1e);door.position.set(0,1.65,-1.8);scene.add(door);
+for(const x of[-0.86,0.86]){const fr=box(0.12,3.3,0.2,0x1a120c);fr.position.set(x,1.65,-1.78);scene.add(fr);}
+const knob=new THREE.Mesh(new THREE.SphereGeometry(0.07,16,16),new THREE.MeshStandardMaterial({color:0xb08a3a,metalness:0.9,roughness:0.3}));knob.position.set(0.6,1.5,-1.68);scene.add(knob);
+// light strip under door with two shadow gaps
+const segs=[[-0.8,-0.45],[-0.25,0.05],[0.3,0.8]];
+segs.forEach(([a,b])=>{const s=box(b-a,0.05,0.04,0xffd9a0,{emissive:0xffc070,ei:6});s.position.set((a+b)/2,0.03,-1.72);scene.add(s);
+ const glow=box(b-a,0.01,1.2,0xffb060,{emissive:0xffa040,ei:0.8});glow.material.transparent=true;glow.material.opacity=0.35;glow.position.set((a+b)/2,0.005,-1.1);scene.add(glow);});
+const top=new THREE.SpotLight(0x8090c0,25,8,0.5,0.8,1.2);top.position.set(0,4.5,0.5);top.target.position.set(0,1.5,-1.8);scene.add(top,top.target);const pl=new THREE.PointLight(0xffa040,3,3,2);pl.position.set(0,0.15,-1.3);scene.add(pl);
+cam.position.set(0.2,1.5,3.2); cam.lookAt(0,1.2,-1.8);
+r.render(scene,cam);done();
+</script></body></html>

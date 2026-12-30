@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script> <style>.vs{position:absolute;left:0;right:0;top:150px;text-align:center;color:#fff;font-weight:900;font-size:96px;line-height:1;-webkit-text-stroke:10px #000;paint-order:stroke fill}.vs small{display:block;font-size:56px;color:#ffd400;margin:14px 0}.q{position:absolute;right:50px;bottom:330px;background:#ffd400;color:#000;font-weight:900;font-size:40px;padding:16px 26px;border-radius:20px}.cnt{position:absolute;left:50px;bottom:330px;background:rgba(0,0,0,.65);color:#fff;font-weight:800;font-size:40px;padding:16px 26px;border-radius:20px}</style></head><body><div class="ov">
+<div class="vs">1.000 MURMELN<small>gegen</small>1 WAND</div><div class="q">Hält die Wand?</div></div>
+<script type="module">
+import {THREE,setup,sun,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0xbfe6ff,fov:40});
+scene.fog=new THREE.Fog(0xbfe6ff,40,90);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6a8a5a,1.3)); sun(scene,[-10,25,15],2.5,25);
+const g=box(200,1,200,0x9ccc65);g.position.y=-0.5;scene.add(g);
+// ramp
+const ramp=box(6,0.4,22,0xdddddd);ramp.position.set(0,5,-14);ramp.rotation.x=0.45;scene.add(ramp);
+// brick wall
+for(let y=0;y<10;y++)for(let x=0;x<8;x++){const off=y%2?0.5:0;const b=box(0.95,0.45,0.6,y%2?0xb5523b:0xc2603f);b.position.set((x-3.5+off)*1,y*0.48+0.24,4);scene.add(b);}
+let rnd=7;const rand=()=>((rnd=(rnd*16807)%2147483647)/2147483647);
+const N=1000, im=new THREE.InstancedMesh(new THREE.SphereGeometry(0.22,16,12),new THREE.MeshPhysicalMaterial({roughness:0.15,clearcoat:1}),N);
+im.castShadow=true;const m=new THREE.Matrix4(),c=new THREE.Color();const pal=[0xff3b30,0xffcc00,0x34c759,0x007aff,0xaf52de,0xff9500,0xffffff];
+for(let i=0;i<N;i++){let x,y,z;const k=rand();
+ if(k<0.55){x=(rand()-0.5)*6;z=4-0.5-rand()*4;y=0.22+rand()*rand()*3.2*(1-(4-z)/5);}       // pile against wall
+ else if(k<0.85){x=(rand()-0.5)*5;z=-1-rand()*12;y=0.3+(-z)*0.47*0.9+rand()*0.4;}          // on ramp
+ else{x=(rand()-0.5)*7;z=1+rand()*4.5;y=4+rand()*3.5;}                                       // flying over
+ m.makeTranslation(x,y,z);im.setMatrixAt(i,m);im.setColorAt(i,c.setHex(pal[i%pal.length]));}
+scene.add(im);
+cam.position.set(13,9,14); cam.lookAt(0,3.2,0);
+r.render(scene,cam);done();
+</script></body></html>

@@ -1,0 +1,7 @@
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif}
+canvas{position:absolute;inset:0}
+.ov{position:absolute;inset:0;pointer-events:none}
+.title{position:absolute;left:60px;right:60px;top:170px;text-align:center;color:#fff;font-weight:900;font-size:92px;line-height:1.02;letter-spacing:-1px;text-transform:uppercase;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+.title span{color:#ffd400}
+.pill{display:inline-block;background:#fff;color:#000;font-weight:800;font-size:40px;padding:14px 30px;border-radius:999px}
+.tag{position:absolute;left:0;right:0;text-align:center}

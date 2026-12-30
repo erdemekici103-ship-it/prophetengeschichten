@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js"}}</script> <style>.opts{position:absolute;left:0;right:0;bottom:330px;display:flex;justify-content:center;gap:30px}.opts div{background:#fff;color:#2a1458;font-weight:900;font-size:56px;width:200px;padding:18px 0;border-radius:24px;text-align:center;box-shadow:0 8px 0 #0004}.opts div b{color:#ff2e4d}</style><style>.lbl{position:absolute;width:90px;height:90px;border-radius:50%;background:#ff2e4d;color:#fff;font-weight:900;font-size:56px;display:grid;place-items:center;transform:translate(-50%,-50%);box-shadow:0 0 0 6px #fff}</style></head><body><div class="ov" id="ov">
+<div class="title" style="top:130px">Welcher Weg führt<br>zum <span>Ziel?</span></div>
+</div>
+<script type="module">
+import {THREE,setup,sun,box,done} from './common.js';
+const {r,scene,cam}=setup({bg:0x2a1458,fov:40});
+scene.add(new THREE.HemisphereLight(0xffffff,0x553399,1.5)); sun(scene,[6,20,10],2.2,20);
+const fl=box(120,0.5,120,0x3b1d7a); fl.position.y=-0.25; scene.add(fl);
+const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.5});
+const P=(a)=>new THREE.CatmullRomCurve3(a.map(p=>new THREE.Vector3(p[0],0.2,p[1])));
+const starts=[[-3.5,-8],[0,-8],[3.5,-8]];
+const paths=[
+ P([[-3.5,-8],[-3.5,-5],[2.5,-3],[3,0],[-2,2],[-3,5],[-3.5,8]]),
+ P([[0,-8],[0,-6],[-3,-3],[-2.5,0],[3,1.5],[3.2,5],[3.5,8]]),
+ P([[3.5,-8],[3.5,-5.5],[1,-2],[0.5,1],[-1,3],[0.5,6],[0,8]]),
+];
+paths.forEach(c=>{const m=new THREE.Mesh(new THREE.TubeGeometry(c,200,0.22,12),mat);m.castShadow=true;scene.add(m);});
+// goal + 2 traps
+const goal=box(1.6,1.6,1.6,0xffd400,{emissive:0x664400,ei:0.6}); goal.position.set(0,0.8,8.7); scene.add(goal);
+for(const x of[-3.5,3.5]){const t=box(1.6,1.6,1.6,0x222222); t.position.set(x,0.8,8.7); scene.add(t);
+ const sk=new THREE.Mesh(new THREE.ConeGeometry(0.35,0.7,4),new THREE.MeshStandardMaterial({color:0xff2e4d}));sk.position.set(x,1.95,8.7);scene.add(sk);}
+const star=new THREE.Mesh(new THREE.OctahedronGeometry(0.5),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffee88}));star.position.set(0,2.2,8.7);scene.add(star);
+cam.position.set(0,31,15); cam.lookAt(0,0,-3.2); cam.updateMatrixWorld();
+r.render(scene,cam);
+['A','B','C'].forEach((L,i)=>{const v=new THREE.Vector3(starts[i][0],0.5,starts[i][1]-1).project(cam);const d=document.createElement('div');d.className='lbl';d.textContent=L;
+ d.style.left=((v.x+1)/2*1080)+'px';d.style.top=((1-v.y)/2*1920)+'px';document.getElementById('ov').appendChild(d);});
+done();
+</script></body></html>

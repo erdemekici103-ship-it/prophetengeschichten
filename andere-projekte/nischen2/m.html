@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+canvas{position:absolute;inset:0}.o{position:absolute;inset:0}
+.t{position:absolute;left:50px;right:50px;text-align:center;color:#fff;font-weight:900;line-height:1.05;-webkit-text-stroke:10px #000;paint-order:stroke fill}
+.pill{display:inline-block;background:#fff;color:#000;font-weight:800;font-size:42px;padding:14px 32px;border-radius:999px}
+.c{position:absolute;left:0;right:0;text-align:center}
+.btn{background:#fff;border-radius:26px;padding:22px 30px;font:900 52px Inter;color:#111;box-shadow:0 10px 0 #0005;text-align:center}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas><div class="o" id="o"></div>
+<script>
+const S=new URLSearchParams(location.search).get('s');
+const c=document.getElementById('c'),x=c.getContext('2d'),O=document.getElementById('o');
+const H=h=>O.insertAdjacentHTML('beforeend',h);
+function bg(a,b){const g=x.createLinearGradient(0,0,0,1920);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,1080,1920);}
+function rr(X,Y,W,h,r,f){x.beginPath();x.roundRect(X,Y,W,h,r);x.fillStyle=f;x.fill();}
+function circ(X,Y,r,f){x.beginPath();x.arc(X,Y,r,0,7);x.fillStyle=f;x.fill();}
+function emoji(e,X,Y,s){x.fillStyle='#000';x.font=s+'px "Noto Color Emoji"';x.textAlign='center';x.textBaseline='middle';x.fillText(e,X,Y);}
+function shade(hex,k){const n=parseInt(hex.slice(1),16);let r=(n>>16)*k,g=((n>>8)&255)*k,b=(n&255)*k;return `rgb(${r|0},${g|0},${b|0})`;}
+// iso cube at grid (i,j,k)
+const ISO={ox:540,oy:900,s:60};
+function cube(i,j,k,col,s=ISO.s){const X=ISO.ox+(i-j)*s*0.866,Y=ISO.oy+(i+j)*s*0.5-k*s;
+  x.beginPath();x.moveTo(X,Y);x.lineTo(X+s*.866,Y+s*.5);x.lineTo(X,Y+s);x.lineTo(X-s*.866,Y+s*.5);x.closePath();x.fillStyle=col;x.fill();
+  x.beginPath();x.moveTo(X-s*.866,Y+s*.5);x.lineTo(X,Y+s);x.lineTo(X,Y+2*s);x.lineTo(X-s*.866,Y+1.5*s);x.closePath();x.fillStyle=shade(col,.78);x.fill();
+  x.beginPath();x.moveTo(X+s*.866,Y+s*.5);x.lineTo(X,Y+s);x.lineTo(X,Y+2*s);x.lineTo(X+s*.866,Y+1.5*s);x.closePath();x.fillStyle=shade(col,.6);x.fill();}
+
+if(S==='11'){bg('#ff8a3d','#c2410c');
+  circ(540,820,300,'#ffffff33');emoji('🥙',540,820,380);
+  H(`<div class="t" style="top:120px;font-size:84px">Rate den <span style="color:#ffe14d">Preis!</span></div>
+  <div class="c" style="top:300px;color:#fff;font:800 56px Inter">Ein Döner im Jahr 2000?</div>
+  <div style="position:absolute;left:110px;right:110px;top:1180px;display:grid;grid-template-columns:1fr 1fr;gap:26px">
+  ${['A  1,50 €','B  2,50 €','C  3,50 €','D  4,50 €'].map(a=>`<div class="btn">${a}</div>`).join('')}</div>
+  <div class="c" style="bottom:300px"><span class="pill">Auflösung am Ende 👀</span></div>`);}
+if(S==='12'){x.fillStyle='#16a34a';x.fillRect(0,0,1080,960);x.fillStyle='#0ea5e9';x.fillRect(0,960,1080,960);
+  emoji('🐻‍❄️',540,560,300);emoji('🚗',540,1400,300);
+  circ(540,960,100,'#111');x.fillStyle='#fff';x.font='900 64px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText('VS',540,962);
+  H(`<div class="t" style="top:110px;font-size:86px">Was wiegt <span style="color:#ffe14d">mehr?</span></div>
+  <div class="t" style="top:780px;font-size:70px">Eisbär</div><div class="t" style="top:1090px;font-size:70px">Kleinwagen</div>
+  <div class="c" style="bottom:280px"><span class="pill">Tippe ⬆️ oder ⬇️ in die Kommentare</span></div>`);}
+if(S==='13'){bg('#1e1b4b','#7c2d12');
+  x.save();x.translate(540,960);x.rotate(-0.2);x.fillStyle='#ffe14d';x.fillRect(-25,-520,50,1000);x.restore();
+  emoji('🦍',300,940,330);x.save();x.translate(780,940);x.scale(-1,1);emoji('🐻',0,0,330);x.restore();
+  x.fillStyle='#fff';x.font='italic 900 170px Inter';x.textAlign='center';x.lineWidth=16;x.strokeStyle='#000';x.strokeText('VS',540,1260);x.fillText('VS',540,1260);
+  H(`<div class="t" style="top:120px;font-size:84px">Wer <span style="color:#ffe14d">gewinnt?</span></div>
+  <div style="position:absolute;left:60px;right:60px;top:430px;display:flex;justify-content:space-between;color:#fff;font:900 44px Inter">
+   <div style="width:440px">GORILLA<div style="height:30px;background:#22c55e;border:5px solid #fff;border-radius:8px;margin-top:10px"></div></div>
+   <div style="width:440px;text-align:right">BÄR<div style="height:30px;background:#22c55e;border:5px solid #fff;border-radius:8px;margin-top:10px"></div></div></div>
+  <div class="c" style="bottom:330px"><span class="pill">🦍 oder 🐻? Kommentiere!</span></div>
+  <div class="c" style="bottom:250px;color:#ffffffaa;font:600 32px Inter">Gedankenspiel – kein echter Kampf</div>`);}
+if(S==='14'){bg('#fde68a','#f59e0b');
+  const items=['Wecker 5× gedrückt','Mit dem Handy ins Bett','Pizza zum Frühstück','„Nur noch 1 Folge“','Einkaufszettel vergessen','Selbstgespräche','Pflanze vertrocknet','Um 3 Uhr noch wach','Sprachnachricht > 2 Min','Schlüssel gesucht','Snooze-König','Kaffee kalt getrunken','Zu spät geantwortet','Tabs nie geschlossen','Licht angelassen','Socken einzeln'];
+  H(`<div class="t" style="top:110px;font-size:84px">Lebens-<span style="color:#fff">Bingo</span> 🎯</div>
+  <div style="position:absolute;left:70px;right:70px;top:340px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+  ${items.map((t,i)=>`<div style="background:${[2,5,6,9,12].includes(i)?'#ef4444':'#fff'};color:${[2,5,6,9,12].includes(i)?'#fff':'#111'};border-radius:20px;height:220px;display:flex;align-items:center;justify-content:center;text-align:center;font:800 32px Inter;padding:10px;box-shadow:0 6px 0 #0003">${t}</div>`).join('')}</div>
+  <div class="c" style="bottom:330px"><span class="pill">Wie viele hast du? Schreib deine Zahl 👇</span></div>`);}
+if(S==='15'){bg('#0f172a','#312e81');
+  const cols=['#ef4444','#22c55e','#3b82f6'];
+  cols.forEach((col,i)=>{const X=90+i*320;rr(X,620,260,560,14,col);rr(X+20,640,220,520,10,shade(col,.8));circ(X+210,910,16,'#ffe14d');
+    x.fillStyle='#fff';x.font='900 150px Inter';x.textAlign='center';x.textBaseline='middle';x.fillText(String(i+1),X+130,900);
+    const g=x.createRadialGradient(X+130,1200,10,X+130,1200,200);g.addColorStop(0,col+'aa');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(X-80,1100,420,250);});
+  H(`<div class="t" style="top:120px;font-size:88px">Wähle eine <span style="color:#ffe14d">Tür</span> 🚪</div>
+  <div class="c" style="top:330px;color:#fff;font:800 48px Inter">Hinter einer wartet 1 Million.<br>Hinter den anderen …</div>
+  <div class="c" style="bottom:330px"><span class="pill">1, 2 oder 3? Auflösung in Teil 2</span></div>`);}
+if(S==='16'){x.fillStyle='#c9b48a';x.fillRect(0,0,540,1920);x.fillStyle='#111827';x.fillRect(540,0,540,1920);
+  emoji('☎️',270,900,300);emoji('📱',810,900,300);
+  x.fillStyle='#fff';x.fillRect(536,0,8,1920);
+  H(`<div class="t" style="top:120px;font-size:84px">Damals <span style="color:#ffe14d">vs.</span> heute</div>
+  <div style="position:absolute;left:0;width:540px;top:1150px;text-align:center;font:900 64px Inter;color:#3b2f1e">DAMALS</div>
+  <div style="position:absolute;left:540px;width:540px;top:1150px;text-align:center;font:900 64px Inter;color:#fff">HEUTE</div>
+  <div class="c" style="bottom:330px"><span class="pill">Was war früher besser? 👇</span></div>`);}
+if(S==='17'){bg('#7dd3fc','#0284c7');
+  x.fillStyle='#166534';x.fillRect(0,1450,1080,470);
+  emoji('🍔',600,1000,760);
+  x.fillStyle='#111';circ(150,1240,34,'#111');x.fillRect(125,1275,50,140);x.fillRect(120,1410,22,50);x.fillRect(158,1410,22,50);
+  H(`<div class="t" style="top:120px;font-size:84px">Der <span style="color:#ffe14d">größte</span> Burger<br>der Welt?</div>
+  <div class="c" style="top:1500px"><span class="pill">Rekord-Serie · Teil 1</span></div>
+  <div class="c" style="bottom:250px;color:#fff;font:700 38px Inter">Nur belegte Rekorde – Quelle in der Beschreibung</div>`);}
+if(S==='18'){bg('#ecfeff','#a5f3fc');
+  x.save();x.translate(540,980);x.rotate(-0.25);
+  rr(-140,-460,280,760,40,'#fff');x.strokeStyle='#0e7490';x.lineWidth=10;x.beginPath();x.roundRect(-140,-460,280,760,40);x.stroke();
+  rr(-60,300,120,110,10,'#0e7490');
+  x.fillStyle='#ef4444';x.fillRect(-120,-420,30,700);x.fillRect(90,-420,30,700);
+  x.strokeStyle='#ef4444';x.lineWidth=6;x.setLineDash([12,10]);x.beginPath();x.moveTo(-90,250);x.lineTo(-30,330);x.moveTo(90,250);x.lineTo(30,330);x.stroke();x.setLineDash([]);
+  x.restore();
+  x.fillStyle='#0e7490';x.font='800 40px Inter';x.textAlign='left';x.fillText('rote Paste',700,700);x.fillText('am Rand',700,750);x.fillText('weiße Paste',80,1300);x.fillText('in der Mitte',80,1350);
+  H(`<div class="t" style="top:120px;font-size:80px">Wie kommt der<br><span style="color:#ef4444">Streifen</span> in die Zahnpasta?</div>
+  <div class="c" style="bottom:330px"><span class="pill">In 30 Sekunden erklärt</span></div>`);}
+if(S==='19'){x.fillStyle='#fafafa';x.fillRect(0,0,1080,1920);
+  x.strokeStyle='#111';x.lineWidth=14;x.lineCap='round';
+  const L=(y,out)=>{x.beginPath();x.moveTo(290,y);x.lineTo(790,y);x.stroke();for(const [X,d] of [[290,1],[790,-1]]){const a=out?-d:d;x.beginPath();x.moveTo(X,y);x.lineTo(X+a*70,y-60);x.moveTo(X,y);x.lineTo(X+a*70,y+60);x.stroke();}};
+  L(750,true);L(1150,false);
+  x.fillStyle='#ef4444';x.font='900 80px Inter';x.textAlign='center';x.fillText('A',150,780);x.fillText('B',150,1180);
+  H(`<div class="t" style="top:130px;font-size:84px;color:#111;-webkit-text-stroke:0">Welche Linie ist<br><span style="color:#ef4444">länger?</span></div>
+  <div class="c" style="bottom:330px"><span class="pill" style="background:#111;color:#fff">A, B oder gleich lang? 🤔</span></div>`);}
+if(S==='20'){bg('#14b8a6','#0f766e');
+  const rows=[['🇪🇸','Spanien','Hola'],['🇫🇷','Frankreich','Bonjour'],['🇮🇹','Italien','Ciao'],['🇹🇷','Türkei','Merhaba'],['🇸🇪','Schweden','Hej']];
+  H(`<div class="t" style="top:120px;font-size:80px">So sagt man <span style="color:#ffe14d">„Hallo“</span><br>in 5 Ländern 👋</div>
+  <div style="position:absolute;left:90px;right:90px;top:480px;display:flex;flex-direction:column;gap:24px">
+  ${rows.map(r=>`<div style="display:flex;align-items:center;gap:30px;background:#fff;border-radius:28px;padding:22px 34px;box-shadow:0 8px 0 #0003"><span style="font:110px 'Noto Color Emoji'">${r[0]}</span><div style="font:700 38px Inter;color:#555;width:260px">${r[1]}</div><b style="font:900 64px Inter;color:#0f766e">${r[2]}</b></div>`).join('')}</div>
+  <div class="c" style="bottom:300px"><span class="pill">Welche Sprache kommt als Nächstes?</span></div>`);}
+if(S==='21'){bg('#bfdbfe','#60a5fa');
+  ISO.ox=540;ISO.oy=760;ISO.s=58;
+  for(let i=0;i<7;i++)for(let j=0;j<7;j++){const d=Math.hypot(i-3,j-3);if(d<3.4)cube(i,j,0,d<2.4?'#4ade80':'#fde68a');else cube(i,j,0,'#38bdf8');}
+  cube(2,2,1,'#a16207');cube(2,2,2,'#a16207');cube(2,2,3,'#22c55e');cube(1,2,3,'#22c55e');cube(2,1,3,'#22c55e');cube(2,2,4,'#22c55e');
+  cube(4,3,1,'#f8fafc');cube(4,4,1,'#f8fafc');cube(4,3,2,'#ef4444');cube(4,4,2,'#ef4444');
+  cube(3,5,1,'#94a3b8');
+  H(`<div class="t" style="top:120px;font-size:84px">Ich baue eine <span style="color:#ffe14d">Insel</span><br>Block für Block</div>
+  <div style="position:absolute;left:120px;right:120px;top:1450px;height:40px;background:#ffffff66;border-radius:20px"><div style="width:62%;height:100%;background:#22c55e;border-radius:20px"></div></div>
+  <div class="c" style="top:1510px;color:#fff;font:900 46px Inter">Tag 12 von 30</div>`);}
+if(S==='22'){bg('#fef3c7','#fdba74');
+  ISO.ox=540;ISO.oy=650;ISO.s=50;
+  for(let i=0;i<8;i++)for(let j=0;j<8;j++)cube(i,j,0,(i==3||j==4)?'#6b7280':'#86efac');
+  const B=[[1,1,5,'#60a5fa'],[1,2,3,'#f87171'],[2,1,7,'#a78bfa'],[5,1,4,'#fbbf24'],[6,2,6,'#60a5fa'],[1,6,2,'#f87171'],[2,6,4,'#34d399'],[5,5,8,'#f472b6'],[6,6,3,'#fbbf24'],[6,5,5,'#a78bfa'],[2,2,2,'#fbbf24']];
+  B.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));for(const [i,j,h,col] of B)for(let k=1;k<=h;k++)cube(i,j,k,col);
+  H(`<div class="t" style="top:110px;font-size:80px">Eine Stadt wächst<br>in <span style="color:#ef4444">60 Sekunden</span></div>
+  <div style="position:absolute;left:100px;right:100px;top:1500px;height:40px;background:#ffffff88;border-radius:20px"><div style="width:75%;height:100%;background:#ef4444;border-radius:20px"></div></div>
+  <div class="c" style="top:1560px;color:#7c2d12;font:900 50px Inter">Jahr 75 von 100</div>`);}
+window.__ready=true;
+</script></body></html>
